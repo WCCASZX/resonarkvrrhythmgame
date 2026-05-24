@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESONARK VR RHYTHM GAME</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    background-color: #0b101f;
+    font-family: "Microsoft Yahei", sans-serif;
+    color: #fff;
+    position: relative;
+    overflow-x: hidden;
+}
+body::before{
+    content: "";
+    position: fixed;
+    top:0;left:0;
+    width:100%;height:100%;
+    background: rgba(11,16,31,0.78);
+    z-index: 0;
+}
+body > *{position:relative;z-index:2;}
+
+/* 页面容器 默认隐藏所有页面 */
+.page {
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+/* 默认显示主菜单 */
+.page.active {
+    display: flex;
+}
+
+h1 {
+    font-size: 42px;
+    color: #4fd1ff;
+    text-shadow: 0 0 15px #4fd1ff;
+    margin-bottom: 60px;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+/* 主菜单按钮样式 */
+.menu-btn {
+    width: 280px;
+    padding: 18px 0;
+    margin: 15px 0;
+    background: rgba(79, 209, 255, 0.2);
+    border: 1px solid #4fd1ff;
+    border-radius: 50px;
+    color: #4fd1ff;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.menu-btn:hover {
+    background: #4fd1ff;
+    color: #0b101f;
+    box-shadow: 0 0 30px #4fd1ff;
+    transform: scale(1.05);
+}
+
+/* 轮播容器 */
+.slider{
+    width: 70%;
+    height: 380px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    border: 1px solid #4fd1ff50;
+    box-shadow: 0 0 25px #4fd1ff30;
+}
+.slide-item{
+    width:100%;
+    height:100%;
+    display:none;
+}
+.slide-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+.slide-item.active{display:block;}
+
+/* 视频卡片 */
+.video-card {
+    width: 600px;
+    padding: 25px 30px;
+    margin: 15px 0;
+    background: rgba(30, 50, 90, 0.4);
+    border: 1px solid #4fd1ff60;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s ease;
+}
+.video-card:hover {
+    background: rgba(30, 50, 90, 0.7);
+    box-shadow: 0 0 20px #4fd1ff80;
+    transform: translateY(-5px);
+}
+.video-title {
+    font-size: 22px;
+    color: #e6f7ff;
+    margin-bottom:15px;
+}
+.video-card video{
+    width:100%;
+    border-radius:8px;
+    outline:none;
+}
+
+/* 音频播放器区域 */
+.audio-box{
+    width: 500px;
+    padding: 30px;
+    background: rgba(30, 50, 90, 0.4);
+    border: 1px solid #4fd1ff60;
+    border-radius: 16px;
+    text-align: center;
+}
+.audio-item{
+    margin: 20px 0;
+}
+.audio-item p{
+    margin-bottom:10px;
+    color:#e6f7ff;
+}
+
+/* 返回按钮 */
+.back-btn{
+    margin-top: 40px;
+    padding: 12px 35px;
+    border: 1px solid #4fd1ff;
+    color: #4fd1ff;
+    background: transparent;
+    border-radius: 30px;
+    cursor: pointer;
+    transition:0.3s;
+}
+.back-btn:hover{
+    background:#4fd1ff;
+    color:#000;
+}
+
+/* 全局背景音乐控制按钮 */
+.audio-btn{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:10px 20px;
+    background:#4fd1ff;
+    color:#000;
+    border-radius:30px;
+    border:none;
+    font-weight:bold;
+    cursor:pointer;
+    z-index:99;
+}
+
+@media(max-width:700px){
+    h1{font-size:28px;}
+    .menu-btn{width:220px;font-size:16px;}
+    .video-card{width:90%;}
+    .video-title{font-size:18px;}
+    .slider{width:95%;height:220px;}
+    .audio-box{width:90%;}
+}
+</style>
+</head>
+<body>
+
+<!-- 主菜单页面 -->
+<div class="page active" id="mainMenu">
+    <h1>RESONARK VR RHYTHM GAME</h1>
+    <h2>created by chenchen_channel</h2>
+    <button class="menu-btn" onclick="switchPage('videoPage')">视频播放器</button>
+    <button class="menu-btn" onclick="switchPage('audioPage')">音频播放器</button>
+    <button class="menu-btn" onclick="switchPage('slidePage')">轮播图</button>
+</div>
+
+<!-- 1.纯视频播放页面 -->
+<div class="page" id="videoPage">
+    <h1>视频播放器</h1>
+
+    <div class="video-card">
+        <div class="video-title">Vert(Game Version)[LEVEL 2]-Nhato</div>
+        <video controls preload="metadata">
+            <source src="video1.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <div class="video-card">
+        <div class="video-title">Enigma(Game Version)[LEVEL 2]-Nhato</div>
+        <video controls preload="metadata">
+            <source src="video2.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <button class="back-btn" onclick="switchPage('mainMenu')">返回主菜单</button>
+</div>
+
+<!-- 2.纯音频播放页面（读取视频原声） -->
+<div class="page" id="audioPage">
+    <h1>音频播放器</h1>
+    <div class="audio-box">
+        <div class="audio-item">
+            <p>Vert(Game Version)[LEVEL 2]-Nhato</p>
+            <audio controls loop preload="metadata">
+                <source src="video1.mp4" type="audio/mpeg">
+            
+        </div>
+        <div class="audio-item">
+            <p>Enigma(Game Version)[LEVEL 2]-Nhato</p>
+            <audio controls loop preload="metadata">
+                <source src="video2.mp4" type="audio/mpeg">
+            
+        </div>
+    </div>
+    <button class="back-btn" onclick="switchPage('mainMenu')">返回主菜单</button>
+</div>
+
+<!-- 3.纯轮播图展示页面 -->
+<div class="page" id="slidePage">
+    <h1>轮播图展示</h1>
+
+    <div class="slider">
+        <div class="slide-item active">
+            <img src="slide1.jpg">
+        </div>
+        <div class="slide-item active">
+            <img src="slide2.jpg">
+        </div>
+        <div class="slide-item active">
+            <img src="slide3.jpg">
+        </div>
+        <div class="slide-item active">
+            <img src="slide4.jpg">
+        </div>
+        <div class="slide-item active">
+            <img src="slide5.jpg">
+        </div>
+    </div>
+
+    <button class="back-btn" onclick="switchPage('mainMenu')">返回主菜单</button>
+</div>
+
+<!-- 全局网页背景音乐 自动循环 + 进入页面点击即自动播放 -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+
+
+<button class="audio-btn" id="musicBtn">暂停音乐</button>
+
+<script>
+// 页面切换函数
+function switchPage(pageId){
+    document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+    })
+    document.getElementById(pageId).classList.add('active');
+}
+
+// 自动轮播
+let slides = document.querySelectorAll('.slide-item');
+let index = 0;
+function autoSlide(){
+    slides[index].classList.remove('active');
+    index = (index + 1) % slides.length;
+    slides[index].classList.add('active');
+}
+setInterval(autoSlide, 4000);
+
+// 全局背景音乐控制
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+bgMusic.volume = 0.3;
+
+// 按钮切换播放暂停
+musicBtn.addEventListener('click',()=>{
+    if(bgMusic.paused){
+        bgMusic.play();
+        musicBtn.innerText = "暂停音乐";
+    }else{
+        bgMusic.pause();
+        musicBtn.innerText = "播放音乐";
+    }
+})
+
+// 核心：进入网页，点击页面任意位置自动播放背景音乐
+document.addEventListener('click', () => {
+    bgMusic.play();
+}, { once: true });
+
+// 尝试加载完成直接播放（兼容部分浏览器）
+window.addEventListener('load', () => {
+    bgMusic.play().catch(e => console.log("点击页面任意位置即可播放背景音乐"));
+});
+</script>
+
+</body>
+</html>
